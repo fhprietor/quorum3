@@ -100,6 +100,34 @@ class PollManagerController extends Controller
     }
 
     /**
+     * Hide a Poll
+     *
+     * @param Poll $poll
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function hide(Poll $poll)
+    {
+	//$poll->hide();
+	$poll->update(['visible' => 0]);
+        return redirect(route('poll.index'))
+            ->with('success', 'Pregunta invisible');
+    }
+
+     /**
+     * unHide a Poll
+     *
+     * @param Poll $poll
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function unHide(Poll $poll)
+    {
+	    //$poll->unhide();
+	$poll->update(['visible' => 1]);
+        return redirect(route('poll.index'))
+            ->with('success', 'Pregunta visible');
+    }
+
+    /**
      * Lock a Poll
      *
      * @param Poll $poll

@@ -27,7 +27,7 @@ Preguntas-Listado
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>#</th>
+              <!--  <th>#</th>  -->
                 <th>Pregunta</th>
                 <th>Opciones</th>
                 <th>Visitantes permitidos</th>
@@ -46,7 +46,7 @@ Preguntas-Listado
         <tbody>
             @forelse($polls as $poll)
             <tr>
-                <th scope="row">{{ $poll->id }}</th>
+             <!--   <th scope="row">{{ $poll->id }}</th>  -->
                 <td>{{ $poll->question }}</td>
                 <td>{{ $poll->options_count }}</td>
                 <td>{{ $poll->canVisitorsVote ? 'Yes' : 'No' }}</td>
@@ -59,15 +59,35 @@ Preguntas-Listado
                     @elseif($poll->isRunning())
                     <span class="label label-success">Iniciada</span>
                     @endif
+		</td>
+<td>
+    @php 
+        $visibleRoute = $poll->isVisible() ? 'poll.hide' : 'poll.unhide';
+        $visibleIcon = $poll->isVisible() ? 'fa fa-eye' : 'fa fa-eye-slash';
+        $visibleBtnClass = $poll->isVisible() ? 'btn-success' : 'btn-danger';
+    @endphp
+
+    <form class="visibility" action="{{ route($visibleRoute, $poll->id) }}" method="POST">
+        {{ csrf_field() }}
+        {{ method_field('PATCH') }}
+        <button type="submit" class="btn btn-sm {{ $visibleBtnClass }}" title="{{ $poll->isVisible() ? 'Ocultar' : 'Mostrar' }}">
+            <i class="{{ $visibleIcon }}" aria-hidden="true"></i>
+        </button>
+    </form>
+</td>
+{{--
+		<td>
+                    <div class="text-center">
+                      @if($poll->isVisible())
+                        <i class="fa fa-eye text-success" title="Visible" style="font-size: 1.2em;"></i>
+                      @else
+                        <i class="fa fa-eye-slash text-danger" title="Oculto" style="font-size: 1.2em;"></i>
+                      @endif
+                    </div>
                 </td>
-                <td>
-                    @if($poll->visible)
-                        <span class="label label-success">Si</span>
-                    @else
-                        <span class="label label-danger">No</span>
-                    @endif
-                </td>
-                <td>
+--}}
+
+		<td>
                     <a class="btn btn-info btn-sm" href="{{ route('poll.edit', $poll->id) }}">
                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
                     </a>
@@ -90,10 +110,31 @@ Preguntas-Listado
                             <i class="fa fa-times" aria-hidden="true"></i>
                         </button>
                     </form>
-                </td>
+		</td>
+
+<td>
+    @php 
+        $lockRoute = $poll->isLocked() ? 'poll.unlock' : 'poll.lock';
+        // fa-lock para cerrada, fa-unlock para abierta
+        $lockIcon = $poll->isLocked() ? 'fa fa-lock' : 'fa fa-unlock';
+        // Rojo si está cerrada, Verde si está abierta
+        $lockBtnClass = $poll->isLocked() ? 'btn-danger' : 'btn-success';
+        $lockTitle = $poll->isLocked() ? 'Encuesta Cerrada - Clic para Abrir' : 'Encuesta Abierta - Clic para Cerrar';
+    @endphp
+
+    <form class="lock" action="{{ route($lockRoute, $poll->id) }}" method="POST">
+        {{ csrf_field() }}
+        {{ method_field('PATCH') }}
+        <button type="submit" class="btn btn-sm {{ $lockBtnClass }}" title="{{ $lockTitle }}">
+            <i class="{{ $lockIcon }}" aria-hidden="true"></i>
+        </button>
+    </form>
+</td>
+
+{{--
                 <td>
-                    @php $route = $poll->isLocked()? 'poll.unlock': 'poll.lock' @endphp
-                    @php $fa = $poll->isLocked()? 'fa fa-unlock': 'fa fa-lock' @endphp
+		@php $route = $poll->isLocked()? 'poll.unlock': 'poll.lock' @endphp
+                    @php $fa = $poll->isLocked()? 'fa fa-lock': 'fa fa-unlock' @endphp
                     <form class="lock" action="{{ route($route, $poll->id) }}" method="POST">
                         {{ csrf_field() }}
                         {{ method_field('PATCH') }}
@@ -102,7 +143,9 @@ Preguntas-Listado
                         </button>
                     </form>
                 </td>
-                <td>
+--}}
+
+		<td>
                     <a class="btn btn-info btn-sm" href="{{ route('poll.view', $poll->id) }}">
                         <i class="fa fa-eye" aria-hidden="true"></i>
                     </a>

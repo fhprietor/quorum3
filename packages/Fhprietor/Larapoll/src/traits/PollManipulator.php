@@ -130,8 +130,7 @@ trait PollManipulator
             $option->updateTotalVotes();
         }
 
-        $this->isClosed = now();
-
+	$this->isClosed = now();
         return $this->save();
     }
 
@@ -168,6 +167,28 @@ trait PollManipulator
     {
         $this->canVoterSeeResult = 0;
 
+        return $this->save();
+    }
+
+    /**
+     *  unHide on list
+     *
+     * @return mixed
+     */
+    public function unHide()
+    {
+        $this->visible = 1;
+        return $this->save();
+    }
+
+    /**
+     *  Hide on list
+     *
+     * @return mixed
+     */
+    public function hide()
+    {
+        $this->visible = 0;
         return $this->save();
     }
 

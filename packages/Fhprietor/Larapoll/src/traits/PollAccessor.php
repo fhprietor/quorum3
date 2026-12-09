@@ -46,6 +46,19 @@ trait PollAccessor
     }
 
     /**
+     * Check if the poll is visible
+     *
+     * @return bool
+     */
+    public function isVisible()
+    {
+	    // dd($this->getAttributes());
+	    //  return (bool) $this->visible;
+	    // return isset($this->attributes['visible']) && (bool) $this->attributes['visible'];
+        return (bool) $this->getAttributeValue('visible');
+    }
+
+    /**
      * Check if voters can see results
      *
      * @return bool
